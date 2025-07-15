@@ -293,7 +293,7 @@ import DynamicSwiftSDK
 
 let dynamicClient: DynamicClient
 let walletAddress = "0x1234567890abcdef1234567890abcdef12345678"
-let chainName = "eip155" // Or specific chain identifier
+let chainName = "eip155"
 
 do {
     let privateKey = try await exportPrivateKey(
