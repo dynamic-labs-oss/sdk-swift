@@ -21,6 +21,9 @@ struct WalletManagementView: View {
     @State private var keySharesAvailable: Bool?
     @State private var isRecoveringKeyshare = false
     @State private var recoveryMessage: String?
+    @State private var exportedPrivateKey: String?
+    @State private var isExportingPrivateKey = false
+    @State private var exportError: String?
     
     var body: some View {
         ScrollView {
@@ -163,6 +166,44 @@ struct WalletManagementView: View {
                             await fetchBalance(for: primaryWallet)
                             print("🔄 Balance refresh completed")
                         }
+                    }
+                    
+                    walletActionButton(
+                        title: isExportingPrivateKey ? "Exporting..." : "Export Private Key",
+                        systemImage: isExportingPrivateKey ? "arrow.clockwise" : "key.fill"
+                    ) {
+                        Task {
+                            await exportPrivateKey(for: primaryWallet)
+                        }
+                    }
+                    .disabled(isExportingPrivateKey)
+                    
+                    if let privateKey = exportedPrivateKey {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("Private Key:")
+                                .font(.caption)
+                                .foregroundColor(.red)
+                            Text(privateKey)
+                                .font(.system(.caption, design: .monospaced))
+                                .padding(8)
+                                .background(Color.red.opacity(0.1))
+                                .cornerRadius(4)
+                            Button("Copy Private Key") {
+                                UIPasteboard.general.string = privateKey
+                            }
+                            .font(.caption)
+                            .padding(.top, 4)
+                        }
+                        .padding()
+                        .background(Color.red.opacity(0.05))
+                        .cornerRadius(8)
+                    }
+                    
+                    if let error = exportError {
+                        Text(error)
+                            .font(.caption)
+                            .foregroundColor(.red)
+                            .padding(.horizontal)
                     }
                     
                     if hasKeySharesInWaasProperties() {
@@ -460,6 +501,51 @@ struct WalletManagementView: View {
             await MainActor.run {
                 recoveryMessage = "❌ Recovery failed: \(error.localizedDescription)"
                 isRecoveringKeyshare = false
+            }
+        }
+    }
+    
+    private func exportPrivateKey(for wallet: EthereumWallet) async {
+        await MainActor.run {
+            isExportingPrivateKey = true
+            exportError = nil
+            exportedPrivateKey = nil
+        }
+        
+        do {
+            print("🔐 Starting private key export...")
+            print("📍 Wallet Address: \(wallet.address.asString())")
+            
+            let privateKey = try await wallet.exportPrivateKey()
+            
+            print("✅ Private key exported successfully!")
+            
+            await MainActor.run {
+                exportedPrivateKey = privateKey
+                isExportingPrivateKey = false
+            }
+            
+            // Clear the private key from display after 30 seconds
+            Task {
+                try? await Task.sleep(nanoseconds: 30_000_000_000)
+                await MainActor.run {
+                    exportedPrivateKey = nil
+                }
+            }
+            
+        } catch {
+            print("❌ Failed to export private key: \(error)")
+            await MainActor.run {
+                exportError = "❌ Export failed: \(error.localizedDescription)"
+                isExportingPrivateKey = false
+            }
+            
+            // Clear error message after 10 seconds
+            Task {
+                try? await Task.sleep(nanoseconds: 10_000_000_000)
+                await MainActor.run {
+                    exportError = nil
+                }
             }
         }
     }

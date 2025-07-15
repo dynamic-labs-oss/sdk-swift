@@ -37,6 +37,18 @@ struct AuthenticatedView: View {
     
     private func updateCredentials() {
         verifiedCredentials = client.user?.verifiedCredentials ?? []
+        do {
+              let primaryWallet = try getPrimaryWallet(client: client)
+
+              if let wallet = primaryWallet {
+                  print("Primary wallet address: \(wallet.address.asString())")
+                  // Use the wallet for operations
+              } else {
+                  print("No primary wallet found")
+              }
+          } catch {
+              print("Failed to get primary wallet: \(error)")
+          }
     }
 }
 

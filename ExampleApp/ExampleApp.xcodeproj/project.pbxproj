@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		54243B532E1261EB00A284EE /* DynamicSwiftSDK in Frameworks */ = {isa = PBXBuildFile; productRef = 54243B522E1261EB00A284EE /* DynamicSwiftSDK */; };
+		5463D6972E26DF48009D7D69 /* DynamicSwiftSDK in Frameworks */ = {isa = PBXBuildFile; productRef = 5463D6962E26DF48009D7D69 /* DynamicSwiftSDK */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -69,7 +69,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				54243B532E1261EB00A284EE /* DynamicSwiftSDK in Frameworks */,
+				5463D6972E26DF48009D7D69 /* DynamicSwiftSDK in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -153,6 +153,7 @@
 				54A59E012E0F9BDE004E1B2A /* DynamicSwiftSDK */,
 				54243B212E1240AC00A284EE /* DynamicSwiftSDK */,
 				54243B522E1261EB00A284EE /* DynamicSwiftSDK */,
+				5463D6962E26DF48009D7D69 /* DynamicSwiftSDK */,
 			);
 			productName = ExampleApp;
 			productReference = 546FB9622DFCD4A90065193A /* ExampleApp.app */;
@@ -237,7 +238,7 @@
 			mainGroup = 546FB9592DFCD4A90065193A;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				54243B512E1261EB00A284EE /* XCLocalSwiftPackageReference "../../sdk-swift" */,
+				5463D6952E26DF48009D7D69 /* XCLocalSwiftPackageReference "../../sdk-swift" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 546FB9632DFCD4A90065193A /* Products */;
@@ -615,7 +616,7 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		54243B512E1261EB00A284EE /* XCLocalSwiftPackageReference "../../sdk-swift" */ = {
+		5463D6952E26DF48009D7D69 /* XCLocalSwiftPackageReference "../../sdk-swift" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = "../../sdk-swift";
 		};
@@ -647,6 +648,10 @@
 			productName = DynamicSwiftSDK;
 		};
 		5446821C2E03B64400011E6B /* DynamicSwiftSDK */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DynamicSwiftSDK;
+		};
+		5463D6962E26DF48009D7D69 /* DynamicSwiftSDK */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = DynamicSwiftSDK;
 		};
