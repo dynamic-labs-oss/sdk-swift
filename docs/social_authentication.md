@@ -48,7 +48,7 @@ import DynamicSwiftSDK
 let dynamicClient: DynamicClient
 
 // Fetch enabled providers
-let providers: [ProviderInfo] = try await getEnabledSocialProviders(client: dynamicClient)
+let providers: [Provider] = try await getEnabledSocialProviders(client: dynamicClient)
 
 // Check available providers
 for provider in providers {

@@ -1,12 +1,11 @@
 import DynamicSwiftSDK
 import SwiftUI
+import Combine
 
 struct ContentView: View {
     @State private var client: DynamicClient?
-
-    //This should be placed in the file where client is created, and should control which view
     @StateObject private var sessionState = DynamicSessionState()
-
+    @State private var cancellables = Set<AnyCancellable>()
     @State private var message: String = ""
 
     var body: some View {
@@ -49,11 +48,33 @@ struct ContentView: View {
         .task {
             await initialize()
         }
+        .onAppear {
+            setupLoginStateListener()
+        }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
             Task {
                 await refreshSettingsIfNeeded()
             }
         }
+    }
+
+    private func setupLoginStateListener() {
+        sessionState.$isLoggedIn
+            .sink { isLoggedIn in
+                // Handle the login state change
+                if isLoggedIn {
+                    print("✅ User logged in")
+                    message = "✅ User logged in \(client?.user?.email ?? "")"
+                    print("User Found ID: \(client?.user?.id ?? "")")
+                    print("User Found Email: \(client?.user?.email ?? "")")
+                    // Navigate to authenticated view or perform login actions
+                } else {
+                    print("User logged out")
+                    message = "👋 User logged out"
+                    // Navigate to login screen or perform logout actions
+                }
+            }
+            .store(in: &cancellables)
     }
 
     private func initialize() async {

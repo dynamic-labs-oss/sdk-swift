@@ -265,6 +265,50 @@ let hasKeyShares = checkKeySharesAvailability(
 print("Key shares available: \(hasKeyShares)")
 ```
 
+## Private Key Export
+
+### Export Private Key
+
+Export the private key for a wallet account.
+
+```swift
+import DynamicSwiftSDK
+
+let ethereumWallet: EthereumWallet // Your initialized wallet
+
+do {
+    let privateKey = try await ethereumWallet.exportPrivateKey()
+    print("🔐 Private Key: \(privateKey)")
+} catch {
+    print("❌ Failed to export private key: \(error)")
+}
+```
+
+### Export Private Key by Address and Chain
+
+You can also export private keys using the standalone function with wallet address and chain name:
+
+```swift
+import DynamicSwiftSDK
+
+let dynamicClient: DynamicClient
+let walletAddress = "0x1234567890abcdef1234567890abcdef12345678"
+let chainName = "eip155"
+
+do {
+    let privateKey = try await exportPrivateKey(
+        client: dynamicClient,
+        accountAddress: walletAddress,
+        chainName: chainName
+    )
+    
+    print("📍 Address: \(walletAddress)")
+    print("🔐 Private Key: \(privateKey)")
+} catch {
+    print("❌ Failed to export private key: \(error)")
+}
+```
+
 ## Network Management
 
 ### Sepolia Testnet

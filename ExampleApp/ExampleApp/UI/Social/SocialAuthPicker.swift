@@ -99,7 +99,7 @@ struct SocialAuthPicker: View {
     @MainActor
     private func loadEnabledProviders() async {
         do {
-            let providers = try await getEnabledSocialProviders(client: client)
+            let providers: [Provider] = try await getEnabledSocialProviders(client: client)
             
             let mapped = providers.compactMap { provider -> (provider: ProviderType, displayName: String, imageName: String)? in
                 if let mappingInfo = providerMapping.first(where: { $0.provider == provider.provider }) {
@@ -124,7 +124,7 @@ struct SocialAuthPicker: View {
         self.displayedProviders = providerMapping
         
         do {
-            let providers = try await getEnabledSocialProviders(client: client)
+            let providers: [Provider] = try await getEnabledSocialProviders(client: client)
             let mapped = providers.compactMap { provider -> (provider: ProviderType, displayName: String, imageName: String)? in
                 if let mappingInfo = providerMapping.first(where: { $0.provider == provider.provider }) {
                     return mappingInfo

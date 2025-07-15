@@ -37,6 +37,177 @@ public func sign(environmentId: Swift.String, token: Swift.String, walletId: Swi
   }
 }
 public func getPrimaryWallet(client: DynamicSwiftSDK.DynamicClient) throws -> DynamicSwiftSDK.EthereumWallet?
+public func waitForInit(client: DynamicSwiftSDK.DynamicClient) async throws
+public struct DynamicCore {
+}
+@_Concurrency.MainActor public func createWalletAccount(client: DynamicSwiftSDK.DynamicClient) async throws -> Swift.String
+final public class DynamicSessionState : Foundation.ObservableObject {
+  @Combine.Published @_projectedValueProperty($isLoggedIn) final public var isLoggedIn: Swift.Bool {
+    get
+  }
+  final public var $isLoggedIn: Combine.Published<Swift.Bool>.Publisher {
+    get
+  }
+  @Combine.Published @_projectedValueProperty($isInitialized) final public var isInitialized: Swift.Bool {
+    get
+  }
+  final public var $isInitialized: Combine.Published<Swift.Bool>.Publisher {
+    get
+  }
+  public init()
+  public typealias ObjectWillChangePublisher = Combine.ObservableObjectPublisher
+  @objc deinit
+}
+public struct DynamicClientConfig {
+  public let environmentId: Swift.String
+  public let coreConfig: DynamicSwiftSDK.DynamicCoreConfig?
+  public init(environmentId: Swift.String, coreConfig: DynamicSwiftSDK.DynamicCoreConfig? = nil)
+}
+public enum ProjectSettingsError : Swift.Error {
+  case badRequest(Swift.String)
+  case unprocessable(Swift.String)
+  case serverError(Swift.String)
+  case unexpectedStatus(Swift.Int)
+}
+public func fetchProjectSettings(client: DynamicSwiftSDK.DynamicClient) async throws -> DynamicSwiftSDK.ProjectSettings
+public struct BaseError : Swift.Error {
+  public let name: Swift.String
+  public let shortMessage: Swift.String
+  public let cause: (any Swift.Error)?
+  public let docsURL: Foundation.URL?
+  public init(name: Swift.String = "BaseError", shortMessage: Swift.String, cause: (any Swift.Error)? = nil, docsURL: Foundation.URL? = nil)
+}
+public struct DynamicCoreConfig {
+  public var apiBaseUrl: Swift.String?
+  public var keyshareUrl: Swift.String?
+  public init(apiBaseUrl: Swift.String? = nil, keyshareUrl: Swift.String? = nil)
+}
+public func exportPrivateKey(client: DynamicSwiftSDK.DynamicClient, accountAddress: Swift.String, chainName: Swift.String) async throws -> Swift.String
+public func randomURLSafeString(length: Swift.Int) -> Swift.String
+public func generateOAuthState() -> Swift.String
+@_Concurrency.MainActor public func recoverEncryptedBackupByWallet(client: DynamicSwiftSDK.DynamicClient, walletId: Swift.String, keyShareIds: [DynamicSwiftSDK.Uuid], address: Swift.String) async throws -> DynamicSwiftSDK.RecoverKeyshareResponse
+@_Concurrency.MainActor public func logout(client: DynamicSwiftSDK.DynamicClient) async throws
+public func refreshUserFromToken(client: DynamicSwiftSDK.DynamicClient) async throws -> DynamicSwiftSDK.SdkUser
+public struct DynamicCoreState {
+  public enum InitStatus {
+    case uninitialized
+    case inProgress
+    case finished
+    case failed
+    public static func == (a: DynamicSwiftSDK.DynamicCoreState.InitStatus, b: DynamicSwiftSDK.DynamicCoreState.InitStatus) -> Swift.Bool
+    public func hash(into hasher: inout Swift.Hasher)
+    public var hashValue: Swift.Int {
+      get
+    }
+  }
+  public var initStatus: DynamicSwiftSDK.DynamicCoreState.InitStatus
+  public var loaded: Swift.Bool
+  public var token: Swift.String?
+  public var walletAccounts: [DynamicSwiftSDK.WalletAccount]
+  public var isLoggedIn: Swift.Bool
+}
+public func getWalletIdFromAddress(client: DynamicSwiftSDK.DynamicClient, address: Swift.String) -> Swift.String?
+@_Concurrency.MainActor public func sendEmailOtp(client: DynamicSwiftSDK.DynamicClient, email: Swift.String) async throws -> DynamicSwiftSDK.OTPVerification
+public func loadKeyShares(client: DynamicSwiftSDK.DynamicClient, accountAddress: Swift.String) -> [Swift.String]?
+public typealias ProjectSettings = DynamicSwiftSDK.Components.Schemas.ProjectSettings
+public typealias SdkUser = DynamicSwiftSDK.Components.Schemas.SdkUser
+public typealias ChainEnum = DynamicSwiftSDK.Components.Schemas.ChainEnum
+public typealias Currency = DynamicSwiftSDK.Components.Schemas.Currency
+public typealias NativeCurrency = DynamicSwiftSDK.Components.Schemas.NativeCurrency
+public typealias JwtVerifiedCredential = DynamicSwiftSDK.Components.Schemas.JwtVerifiedCredential
+public typealias NetworkConfigurationResponse = DynamicSwiftSDK.Components.Schemas.NetworkConfigurationResponse
+public typealias Provider = DynamicSwiftSDK.Components.Schemas.Provider
+public typealias ProviderType = DynamicSwiftSDK.Components.Schemas.ProviderEnum
+public typealias WalletKeyshares = DynamicSwiftSDK.Components.Schemas.WalletKeyShareInfo
+public typealias Uuid = DynamicSwiftSDK.Components.Schemas.Uuid
+public typealias KeyshareLocations = DynamicSwiftSDK.Components.Schemas.WaasBackupOptionsEnum
+public typealias RecoverKeyshareResponse = DynamicSwiftSDK.Components.Schemas.RecoverMultipleClientKeySharesResponse
+@_Concurrency.MainActor public func presentSafariAuth(url: Foundation.URL, callbackUrlScheme: Swift.String, onDismiss: @escaping () -> Swift.Void, onCallback: @escaping (Foundation.URL) -> Swift.Void) throws
+@_Concurrency.MainActor public func dismissSafariAuth()
+public struct JWK : Swift.Codable {
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct SessionKeys : Swift.Codable {
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct P256KeyPair {
+}
+public struct ClientSessionKey : Swift.Codable {
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public func buf2hex(_ buffer: Foundation.Data) -> Swift.String
+public func base64urlDecode(_ s: Swift.String?) -> Foundation.Data?
+public func compressRawPublicKey(_ rawPublicKey: Foundation.Data) -> Foundation.Data
+public func toEncodedFormat(publicKey: Swift.String, privateKey: Swift.String, privateKeyJwk: DynamicSwiftSDK.JWK, registered: Swift.Bool, expirationDate: Foundation.Date? = nil) -> Swift.String
+public func p256Keygen() -> DynamicSwiftSDK.P256KeyPair
+public func p256Sign(privateKeyJwk: DynamicSwiftSDK.JWK, message: Swift.String) -> Swift.String
+public func generateClientSessionKey() -> DynamicSwiftSDK.ClientSessionKey
+public func generateSessionSignature(privateKeyJwk: DynamicSwiftSDK.JWK, sessionId: Swift.String) -> Swift.String
+public func generateSessionSignature(privateKeyData: Foundation.Data, sessionId: Swift.String) -> Swift.String
+public func getCore(client: DynamicSwiftSDK.DynamicClient) -> DynamicSwiftSDK.DynamicCore
+public func sign(client: DynamicSwiftSDK.DynamicClient, accountAddress: Swift.String, message: Swift.String) async throws -> Swift.String
+public func verifyOtp(otpVerification: DynamicSwiftSDK.OTPVerification, verificationToken: Swift.String) async throws -> DynamicSwiftSDK.SdkUser
+@_Concurrency.MainActor public func sendSmsOtp(client: DynamicSwiftSDK.DynamicClient, phoneNumber: Swift.String, phoneCountryCode: Swift.String, isoCountryCode: Swift.String) async throws -> DynamicSwiftSDK.OTPVerification
+public struct OTPVerification {
+  public let email: Swift.String?
+  public let phoneNumber: Swift.String?
+  public let phoneCountryCode: Swift.String?
+  public let isoCountryCode: Swift.String?
+  public let verificationUUID: Swift.String
+}
+public struct DynamicLogger {
+}
+public struct Logger {
+}
+public func createDynamicClient(config: DynamicSwiftSDK.DynamicClientConfig) -> DynamicSwiftSDK.DynamicClient
+public struct WalletAccount {
+  public let walletId: Swift.String
+  public let accountAddress: Swift.String
+}
+public func subscribeToSelector<Slice>(_ client: DynamicSwiftSDK.DynamicClient, selector: @escaping (DynamicSwiftSDK.DynamicCoreState) -> Slice, onChange: @escaping (Slice) -> Swift.Void) -> () -> Swift.Void where Slice : Swift.Equatable
+@_Concurrency.MainActor public func getEnabledSocialProviders(client: DynamicSwiftSDK.DynamicClient) async throws -> [DynamicSwiftSDK.Provider]
+@_Concurrency.MainActor public func initializeClient(client: DynamicSwiftSDK.DynamicClient) async throws
+@_Concurrency.MainActor public func socialLogin(client: DynamicSwiftSDK.DynamicClient, with provider: DynamicSwiftSDK.ProviderType, deepLinkUrl: Swift.String) async throws -> DynamicSwiftSDK.SdkUser
+public func bindSessionState(_ state: DynamicSwiftSDK.DynamicSessionState, to client: DynamicSwiftSDK.DynamicClient)
+public func verifySmsOtp(otpVerification: DynamicSwiftSDK.OTPVerification, verificationToken: Swift.String) async throws -> DynamicSwiftSDK.SdkUser
+public struct DynamicClient {
+  public init(core: DynamicSwiftSDK.DynamicCore)
+  public var initStatus: DynamicSwiftSDK.DynamicCoreState.InitStatus {
+    get
+  }
+  public var projectSettings: DynamicSwiftSDK.ProjectSettings? {
+    get
+  }
+  public var token: Swift.String? {
+    get
+  }
+  public var user: DynamicSwiftSDK.SdkUser? {
+    get
+  }
+  public var walletAccounts: [DynamicSwiftSDK.WalletAccount] {
+    get
+  }
+  public var isLoggedIn: Swift.Bool? {
+    get
+  }
+  public var clientSessionKey: DynamicSwiftSDK.ClientSessionKey? {
+    get
+  }
+}
+extension DynamicSwiftSDK.DynamicClient : Swift.CustomStringConvertible, Swift.CustomDebugStringConvertible {
+  public var description: Swift.String {
+    get
+  }
+  public var debugDescription: Swift.String {
+    get
+  }
+}
+extension Swift.Array where Element == DynamicSwiftSDK.Components.Schemas.JwtVerifiedCredential {
+  public func sortedByLastSelected() -> [DynamicSwiftSDK.JwtVerifiedCredential]
+}
 public enum EthereumConnectorError : Swift.Error {
   case noChainId
   public static func == (a: DynamicSwiftSDK.EthereumConnectorError, b: DynamicSwiftSDK.EthereumConnectorError) -> Swift.Bool
@@ -134,6 +305,17 @@ extension DynamicSwiftSDK.TypedData {
   }
   public func signableHash() throws -> Foundation.Data
   public func encodeType(primaryType: Swift.String) -> Foundation.Data
+}
+public enum Environment {
+  public static var baseURL: Swift.String {
+    get
+  }
+  public static var relayHost: Swift.String {
+    get
+  }
+  public static var keyshareURL: Swift.String {
+    get
+  }
 }
 public enum EthereumNetwork : Swift.Equatable, Swift.Decodable {
   case mainnet
@@ -257,63 +439,6 @@ extension DynamicSwiftSDK.EthereumLog : Swift.Codable {
 }
 extension DynamicSwiftSDK.EthereumLog : Swift.Comparable {
   public static func < (lhs: DynamicSwiftSDK.EthereumLog, rhs: DynamicSwiftSDK.EthereumLog) -> Swift.Bool
-}
-public struct DynamicSignedTransaction {
-  public let raw: Foundation.Data?
-  public init(raw: Foundation.Data?)
-}
-public enum WalletError : Swift.Error {
-  case signError
-  case emptyRawTransaction
-  case unknownError
-  public static func == (a: DynamicSwiftSDK.WalletError, b: DynamicSwiftSDK.WalletError) -> Swift.Bool
-  public func hash(into hasher: inout Swift.Hasher)
-  public var hashValue: Swift.Int {
-    get
-  }
-}
-public protocol AsyncWallet {
-  func sign(data: Foundation.Data) async throws -> Foundation.Data
-  func sign(message: Foundation.Data) async throws -> Foundation.Data
-  func sign(message: Swift.String) async throws -> Foundation.Data
-  func sign(hash: Swift.String) async throws -> Foundation.Data
-  func sign(hex: Swift.String) async throws -> Foundation.Data
-  func signMessage(message: Foundation.Data) async throws -> Swift.String
-}
-public protocol MPCWallet : DynamicSwiftSDK.AsyncWallet, Swift.Equatable {
-  var walletId: Swift.String { get }
-  var thresholdSignatureScheme: DynamicSwiftSDK.ThresholdSignatureScheme? { get }
-  var derivationPath: [Swift.UInt32]? { get }
-  var accountAddress: DynamicSwiftSDK.BlockchainAddress { get }
-}
-extension DynamicSwiftSDK.MPCWallet {
-  public static func == (lhs: Self, rhs: Self) -> Swift.Bool
-}
-public protocol WalletConnector {
-  associatedtype WalletType : DynamicSwiftSDK.MPCWallet
-  associatedtype NetworkClient
-  var chain: DynamicSwiftSDK.ChainName { get }
-  var primaryWallet: Self.WalletType? { get }
-  var wallets: [Self.WalletType] { get }
-  func getPrimaryWallet() -> Self.WalletType?
-  func getWallets() -> [Self.WalletType]
-  func getWallet(for address: Swift.String) -> Self.WalletType?
-}
-public struct BlockchainAddress : Swift.Hashable, Swift.Equatable, Swift.CustomStringConvertible {
-  public init(_ address: Swift.String)
-  public var description: Swift.String {
-    get
-  }
-  public var shortened: Swift.String {
-    get
-  }
-  public func asString() -> Swift.String
-  public func isEqual(to other: DynamicSwiftSDK.BlockchainAddress, caseSensitive: Swift.Bool = false) -> Swift.Bool
-  public static func == (lhs: DynamicSwiftSDK.BlockchainAddress, rhs: DynamicSwiftSDK.BlockchainAddress) -> Swift.Bool
-  public func hash(into hasher: inout Swift.Hasher)
-  public var hashValue: Swift.Int {
-    get
-  }
 }
 public struct EthereumHeader : Swift.Codable {
   public let parentHash: Swift.String
@@ -712,6 +837,13 @@ extension DynamicSwiftSDK.BigInt {
   public func power(_ exponent: Swift.Int) -> DynamicSwiftSDK.BigInt
   public func power(_ exponent: DynamicSwiftSDK.BigInt, modulus: DynamicSwiftSDK.BigInt) -> DynamicSwiftSDK.BigInt
 }
+public typealias HexString = Swift.String
+extension Foundation.Data {
+  public func toHexString(shouldPrefix: Swift.Bool = true) -> DynamicSwiftSDK.HexString
+}
+extension Swift.String {
+  public func toHexData() throws -> Foundation.Data
+}
 extension DynamicSwiftSDK.BigUInt {
   public static func >>= <Other>(lhs: inout DynamicSwiftSDK.BigUInt, rhs: Other) where Other : Swift.BinaryInteger
   public static func <<= <Other>(lhs: inout DynamicSwiftSDK.BigUInt, rhs: Other) where Other : Swift.BinaryInteger
@@ -880,176 +1012,6 @@ extension DynamicSwiftSDK.BigUInt : Swift.Codable {
   public init(from decoder: any Swift.Decoder) throws
   public func encode(to encoder: any Swift.Encoder) throws
 }
-public func getWalletIdFromAddress(client: DynamicSwiftSDK.DynamicClient, address: Swift.String) -> Swift.String?
-public struct DynamicCore {
-}
-@_Concurrency.MainActor public func recoverEncryptedBackupByWallet(client: DynamicSwiftSDK.DynamicClient, walletId: Swift.String, keyShareIds: [DynamicSwiftSDK.Uuid], address: Swift.String) async throws -> DynamicSwiftSDK.RecoverKeyshareResponse
-@_Concurrency.MainActor public func presentSafariAuth(url: Foundation.URL, callbackUrlScheme: Swift.String, onDismiss: @escaping () -> Swift.Void, onCallback: @escaping (Foundation.URL) -> Swift.Void) throws
-@_Concurrency.MainActor public func dismissSafariAuth()
-public struct BaseError : Swift.Error {
-  public let name: Swift.String
-  public let shortMessage: Swift.String
-  public let cause: (any Swift.Error)?
-  public let docsURL: Foundation.URL?
-  public init(name: Swift.String = "BaseError", shortMessage: Swift.String, cause: (any Swift.Error)? = nil, docsURL: Foundation.URL? = nil)
-}
-public func sign(client: DynamicSwiftSDK.DynamicClient, accountAddress: Swift.String, message: Swift.String) async throws -> Swift.String
-public struct DynamicCoreConfig {
-  public var apiBaseUrl: Swift.String?
-  public var keyshareUrl: Swift.String?
-  public init(apiBaseUrl: Swift.String? = nil, keyshareUrl: Swift.String? = nil)
-}
-public typealias ProjectSettings = DynamicSwiftSDK.Components.Schemas.ProjectSettings
-public typealias SdkUser = DynamicSwiftSDK.Components.Schemas.SdkUser
-public typealias ChainEnum = DynamicSwiftSDK.Components.Schemas.ChainEnum
-public typealias Currency = DynamicSwiftSDK.Components.Schemas.Currency
-public typealias NativeCurrency = DynamicSwiftSDK.Components.Schemas.NativeCurrency
-public typealias JwtVerifiedCredential = DynamicSwiftSDK.Components.Schemas.JwtVerifiedCredential
-public typealias NetworkConfigurationResponse = DynamicSwiftSDK.Components.Schemas.NetworkConfigurationResponse
-public typealias Provider = DynamicSwiftSDK.Components.Schemas.Provider
-public typealias ProviderType = DynamicSwiftSDK.Components.Schemas.ProviderEnum
-public typealias WalletKeyshares = DynamicSwiftSDK.Components.Schemas.WalletKeyShareInfo
-public typealias Uuid = DynamicSwiftSDK.Components.Schemas.Uuid
-public typealias KeyshareLocations = DynamicSwiftSDK.Components.Schemas.WaasBackupOptionsEnum
-public typealias RecoverKeyshareResponse = DynamicSwiftSDK.Components.Schemas.RecoverMultipleClientKeySharesResponse
-@_Concurrency.MainActor public func sendSmsOtp(client: DynamicSwiftSDK.DynamicClient, phoneNumber: Swift.String, phoneCountryCode: Swift.String, isoCountryCode: Swift.String) async throws -> DynamicSwiftSDK.OTPVerification
-public struct WalletAccount {
-  public let walletId: Swift.String
-  public let accountAddress: Swift.String
-}
-public struct DynamicCoreState {
-  public enum InitStatus {
-    case uninitialized
-    case inProgress
-    case finished
-    case failed
-    public static func == (a: DynamicSwiftSDK.DynamicCoreState.InitStatus, b: DynamicSwiftSDK.DynamicCoreState.InitStatus) -> Swift.Bool
-    public func hash(into hasher: inout Swift.Hasher)
-    public var hashValue: Swift.Int {
-      get
-    }
-  }
-  public var initStatus: DynamicSwiftSDK.DynamicCoreState.InitStatus
-  public var loaded: Swift.Bool
-  public var token: Swift.String?
-  public var walletAccounts: [DynamicSwiftSDK.WalletAccount]
-  public var isLoggedIn: Swift.Bool
-}
-public func verifySmsOtp(otpVerification: DynamicSwiftSDK.OTPVerification, verificationToken: Swift.String) async throws -> DynamicSwiftSDK.SdkUser
-public struct DynamicLogger {
-}
-public struct Logger {
-}
-public func getCore(client: DynamicSwiftSDK.DynamicClient) -> DynamicSwiftSDK.DynamicCore
-@_Concurrency.MainActor public func initializeClient(client: DynamicSwiftSDK.DynamicClient) async throws
-public func bindSessionState(_ state: DynamicSwiftSDK.DynamicSessionState, to client: DynamicSwiftSDK.DynamicClient)
-public func createDynamicClient(config: DynamicSwiftSDK.DynamicClientConfig) -> DynamicSwiftSDK.DynamicClient
-final public class DynamicSessionState : Foundation.ObservableObject {
-  @Combine.Published @_projectedValueProperty($isLoggedIn) final public var isLoggedIn: Swift.Bool {
-    get
-  }
-  final public var $isLoggedIn: Combine.Published<Swift.Bool>.Publisher {
-    get
-  }
-  @Combine.Published @_projectedValueProperty($isInitialized) final public var isInitialized: Swift.Bool {
-    get
-  }
-  final public var $isInitialized: Combine.Published<Swift.Bool>.Publisher {
-    get
-  }
-  public init()
-  public typealias ObjectWillChangePublisher = Combine.ObservableObjectPublisher
-  @objc deinit
-}
-public func randomURLSafeString(length: Swift.Int) -> Swift.String
-public func generateOAuthState() -> Swift.String
-public struct DynamicClient {
-  public init(core: DynamicSwiftSDK.DynamicCore)
-  public var initStatus: DynamicSwiftSDK.DynamicCoreState.InitStatus {
-    get
-  }
-  public var projectSettings: DynamicSwiftSDK.ProjectSettings? {
-    get
-  }
-  public var token: Swift.String? {
-    get
-  }
-  public var user: DynamicSwiftSDK.SdkUser? {
-    get
-  }
-  public var walletAccounts: [DynamicSwiftSDK.WalletAccount] {
-    get
-  }
-  public var isLoggedIn: Swift.Bool? {
-    get
-  }
-  public var clientSessionKey: DynamicSwiftSDK.ClientSessionKey? {
-    get
-  }
-}
-extension DynamicSwiftSDK.DynamicClient : Swift.CustomStringConvertible, Swift.CustomDebugStringConvertible {
-  public var description: Swift.String {
-    get
-  }
-  public var debugDescription: Swift.String {
-    get
-  }
-}
-public enum ProjectSettingsError : Swift.Error {
-  case badRequest(Swift.String)
-  case unprocessable(Swift.String)
-  case serverError(Swift.String)
-  case unexpectedStatus(Swift.Int)
-}
-public func fetchProjectSettings(client: DynamicSwiftSDK.DynamicClient) async throws -> DynamicSwiftSDK.ProjectSettings
-public struct DynamicClientConfig {
-  public let environmentId: Swift.String
-  public let coreConfig: DynamicSwiftSDK.DynamicCoreConfig?
-  public init(environmentId: Swift.String, coreConfig: DynamicSwiftSDK.DynamicCoreConfig? = nil)
-}
-public func refreshUserFromToken(client: DynamicSwiftSDK.DynamicClient) async throws -> DynamicSwiftSDK.SdkUser
-public func loadKeyShares(client: DynamicSwiftSDK.DynamicClient, accountAddress: Swift.String) -> [Swift.String]?
-public struct JWK : Swift.Codable {
-  public func encode(to encoder: any Swift.Encoder) throws
-  public init(from decoder: any Swift.Decoder) throws
-}
-public struct SessionKeys : Swift.Codable {
-  public func encode(to encoder: any Swift.Encoder) throws
-  public init(from decoder: any Swift.Decoder) throws
-}
-public struct P256KeyPair {
-}
-public struct ClientSessionKey : Swift.Codable {
-  public func encode(to encoder: any Swift.Encoder) throws
-  public init(from decoder: any Swift.Decoder) throws
-}
-public func buf2hex(_ buffer: Foundation.Data) -> Swift.String
-public func base64urlDecode(_ s: Swift.String?) -> Foundation.Data?
-public func compressRawPublicKey(_ rawPublicKey: Foundation.Data) -> Foundation.Data
-public func toEncodedFormat(publicKey: Swift.String, privateKey: Swift.String, privateKeyJwk: DynamicSwiftSDK.JWK, registered: Swift.Bool, expirationDate: Foundation.Date? = nil) -> Swift.String
-public func p256Keygen() -> DynamicSwiftSDK.P256KeyPair
-public func p256Sign(privateKeyJwk: DynamicSwiftSDK.JWK, message: Swift.String) -> Swift.String
-public func generateClientSessionKey() -> DynamicSwiftSDK.ClientSessionKey
-public func generateSessionSignature(privateKeyJwk: DynamicSwiftSDK.JWK, sessionId: Swift.String) -> Swift.String
-public func generateSessionSignature(privateKeyData: Foundation.Data, sessionId: Swift.String) -> Swift.String
-@_Concurrency.MainActor public func getEnabledSocialProviders(client: DynamicSwiftSDK.DynamicClient) async throws -> [DynamicSwiftSDK.Provider]
-@_Concurrency.MainActor public func sendEmailOtp(client: DynamicSwiftSDK.DynamicClient, email: Swift.String) async throws -> DynamicSwiftSDK.OTPVerification
-public struct OTPVerification {
-  public let email: Swift.String?
-  public let phoneNumber: Swift.String?
-  public let phoneCountryCode: Swift.String?
-  public let isoCountryCode: Swift.String?
-  public let verificationUUID: Swift.String
-}
-public func subscribeToSelector<Slice>(_ client: DynamicSwiftSDK.DynamicClient, selector: @escaping (DynamicSwiftSDK.DynamicCoreState) -> Slice, onChange: @escaping (Slice) -> Swift.Void) -> () -> Swift.Void where Slice : Swift.Equatable
-public func verifyOtp(otpVerification: DynamicSwiftSDK.OTPVerification, verificationToken: Swift.String) async throws -> DynamicSwiftSDK.SdkUser
-extension Swift.Array where Element == DynamicSwiftSDK.Components.Schemas.JwtVerifiedCredential {
-  public func sortedByLastSelected() -> [DynamicSwiftSDK.JwtVerifiedCredential]
-}
-public func waitForInit(client: DynamicSwiftSDK.DynamicClient) async throws
-@_Concurrency.MainActor public func createWalletAccount(client: DynamicSwiftSDK.DynamicClient) async throws -> Swift.String
-@_Concurrency.MainActor public func logout(client: DynamicSwiftSDK.DynamicClient) async throws
-@_Concurrency.MainActor public func socialLogin(client: DynamicSwiftSDK.DynamicClient, with provider: DynamicSwiftSDK.ProviderType, deepLinkUrl: Swift.String) async throws -> DynamicSwiftSDK.SdkUser
 extension DynamicSwiftSDK.BigUInt {
   public init(_ buffer: Swift.UnsafeRawBufferPointer)
   public func serializeToBuffer() -> Swift.UnsafeRawBufferPointer
@@ -1082,7 +1044,6 @@ extension DynamicSwiftSDK.BigInt {
   public func isStrongProbablePrime(_ base: DynamicSwiftSDK.BigInt) -> Swift.Bool
   public func isPrime(rounds: Swift.Int = 10) -> Swift.Bool
 }
-public func deriveEthereumAccountAddress(from rawPublicKey: Foundation.Data) -> (address: Swift.String, pubkeyHex: Swift.String)
 extension DynamicSwiftSDK.BigUInt {
   public mutating func subtractReportingOverflow(_ b: DynamicSwiftSDK.BigUInt, shiftedBy shift: Swift.Int = 0) -> Swift.Bool
   public func subtractingReportingOverflow(_ other: DynamicSwiftSDK.BigUInt, shiftedBy shift: Swift.Int) -> (partialValue: DynamicSwiftSDK.BigUInt, overflow: Swift.Bool)
@@ -1097,17 +1058,6 @@ extension DynamicSwiftSDK.BigInt {
   public mutating func negate()
   public static func - (a: DynamicSwiftSDK.BigInt, b: DynamicSwiftSDK.BigInt) -> DynamicSwiftSDK.BigInt
   public static func -= (a: inout DynamicSwiftSDK.BigInt, b: DynamicSwiftSDK.BigInt)
-}
-public enum Environment {
-  public static var baseURL: Swift.String {
-    get
-  }
-  public static var relayHost: Swift.String {
-    get
-  }
-  public static var keyshareURL: Swift.String {
-    get
-  }
 }
 extension DynamicSwiftSDK.BigUInt {
   public func squareRoot() -> DynamicSwiftSDK.BigUInt
@@ -1292,6 +1242,64 @@ extension Swift.Int : DynamicSwiftSDK.Web3Extendable {
 public enum CallResolution {
   case noOffchain(failOnExecutionError: Swift.Bool)
   case offchainAllowed(maxRedirects: Swift.Int)
+}
+public struct DynamicSignedTransaction {
+  public let raw: Foundation.Data?
+  public init(raw: Foundation.Data?)
+}
+public enum WalletError : Swift.Error {
+  case signError
+  case emptyRawTransaction
+  case unknownError
+  public static func == (a: DynamicSwiftSDK.WalletError, b: DynamicSwiftSDK.WalletError) -> Swift.Bool
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int {
+    get
+  }
+}
+public protocol AsyncWallet {
+  func sign(data: Foundation.Data) async throws -> Foundation.Data
+  func sign(message: Foundation.Data) async throws -> Foundation.Data
+  func sign(message: Swift.String) async throws -> Foundation.Data
+  func sign(hash: Swift.String) async throws -> Foundation.Data
+  func sign(hex: Swift.String) async throws -> Foundation.Data
+  func signMessage(message: Foundation.Data) async throws -> Swift.String
+}
+public protocol MPCWallet : DynamicSwiftSDK.AsyncWallet, Swift.Equatable {
+  var walletId: Swift.String { get }
+  var thresholdSignatureScheme: DynamicSwiftSDK.ThresholdSignatureScheme? { get }
+  var derivationPath: [Swift.UInt32]? { get }
+  var accountAddress: DynamicSwiftSDK.BlockchainAddress { get }
+  func exportPrivateKey() async throws -> Swift.String
+}
+extension DynamicSwiftSDK.MPCWallet {
+  public static func == (lhs: Self, rhs: Self) -> Swift.Bool
+}
+public protocol WalletConnector {
+  associatedtype WalletType : DynamicSwiftSDK.MPCWallet
+  associatedtype NetworkClient
+  var chain: DynamicSwiftSDK.ChainName { get }
+  var primaryWallet: Self.WalletType? { get }
+  var wallets: [Self.WalletType] { get }
+  func getPrimaryWallet() -> Self.WalletType?
+  func getWallets() -> [Self.WalletType]
+  func getWallet(for address: Swift.String) -> Self.WalletType?
+}
+public struct BlockchainAddress : Swift.Hashable, Swift.Equatable, Swift.CustomStringConvertible {
+  public init(_ address: Swift.String)
+  public var description: Swift.String {
+    get
+  }
+  public var shortened: Swift.String {
+    get
+  }
+  public func asString() -> Swift.String
+  public func isEqual(to other: DynamicSwiftSDK.BlockchainAddress, caseSensitive: Swift.Bool = false) -> Swift.Bool
+  public static func == (lhs: DynamicSwiftSDK.BlockchainAddress, rhs: DynamicSwiftSDK.BlockchainAddress) -> Swift.Bool
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int {
+    get
+  }
 }
 public struct EthereumBlockInfo : Swift.Equatable {
   public var number: DynamicSwiftSDK.EthereumBlock
@@ -1735,6 +1743,9 @@ extension DynamicSwiftSDK.EthereumWallet {
   @_Concurrency.MainActor public func switchNetwork(to network: DynamicSwiftSDK.EvmNetwork) async throws
 }
 extension DynamicSwiftSDK.EthereumWallet {
+  @_Concurrency.MainActor public func exportPrivateKey() async throws -> Swift.String
+}
+extension DynamicSwiftSDK.EthereumWallet {
   @_Concurrency.MainActor public func getBalanceString() async throws -> Swift.String
   @_Concurrency.MainActor public func getBalance(_ block: DynamicSwiftSDK.EthereumBlock?) async throws -> DynamicSwiftSDK.BigUInt
   @_Concurrency.MainActor public func sendTransaction(_ transaction: DynamicSwiftSDK.EthereumTransaction) async throws -> Swift.String
@@ -1761,6 +1772,7 @@ extension DynamicSwiftSDK.EthereumWallet {
   public func signMessage(message: Foundation.Data) throws -> Swift.String
   public func signMessage(message: DynamicSwiftSDK.TypedData) throws -> Swift.String
 }
+public func deriveEthereumAccountAddress(from rawPublicKey: Foundation.Data) -> (address: Swift.String, pubkeyHex: Swift.String)
 public enum ChainName : Swift.String, Swift.Codable, Swift.Hashable, Swift.Sendable, Swift.CaseIterable {
   case evm
   case btc
@@ -1806,13 +1818,6 @@ public enum VerifiedCredentialName : Swift.String, Swift.Codable, Swift.Hashable
 }
 extension DynamicSwiftSDK.ChainName {
   public static func fromVerifiedCredentialName(name: DynamicSwiftSDK.VerifiedCredentialName) -> DynamicSwiftSDK.ChainName?
-}
-public typealias HexString = Swift.String
-extension Foundation.Data {
-  public func toHexString(shouldPrefix: Swift.Bool = true) -> DynamicSwiftSDK.HexString
-}
-extension Swift.String {
-  public func toHexData() throws -> Foundation.Data
 }
 public struct Client : DynamicSwiftSDK.APIProtocol {
   public init(serverURL: Foundation.URL, configuration: OpenAPIRuntime.Configuration = .init(), transport: any OpenAPIRuntime.ClientTransport, middlewares: [any OpenAPIRuntime.ClientMiddleware] = [])
@@ -28188,25 +28193,25 @@ public enum Operations {
     }
   }
 }
+extension DynamicSwiftSDK.DynamicCoreState.InitStatus : Swift.Equatable {}
+extension DynamicSwiftSDK.DynamicCoreState.InitStatus : Swift.Hashable {}
 extension DynamicSwiftSDK.EthereumConnectorError : Swift.Equatable {}
 extension DynamicSwiftSDK.EthereumConnectorError : Swift.Hashable {}
 extension DynamicSwiftSDK.EthereumAccountError : Swift.Equatable {}
 extension DynamicSwiftSDK.EthereumAccountError : Swift.Hashable {}
-extension DynamicSwiftSDK.WalletError : Swift.Equatable {}
-extension DynamicSwiftSDK.WalletError : Swift.Hashable {}
 extension DynamicSwiftSDK.EthereumKeyStorageError : Swift.Equatable {}
 extension DynamicSwiftSDK.EthereumKeyStorageError : Swift.Hashable {}
 extension DynamicSwiftSDK.KeyUtilError : Swift.Equatable {}
 extension DynamicSwiftSDK.KeyUtilError : Swift.Hashable {}
 extension DynamicSwiftSDK.BigInt.Sign : Swift.Equatable {}
 extension DynamicSwiftSDK.BigInt.Sign : Swift.Hashable {}
-extension DynamicSwiftSDK.DynamicCoreState.InitStatus : Swift.Equatable {}
-extension DynamicSwiftSDK.DynamicCoreState.InitStatus : Swift.Hashable {}
 extension DynamicSwiftSDK.ABIError : Swift.Equatable {}
 extension DynamicSwiftSDK.ABIError : Swift.Hashable {}
 extension DynamicSwiftSDK.EthereumTransactionReceiptStatus : Swift.Equatable {}
 extension DynamicSwiftSDK.EthereumTransactionReceiptStatus : Swift.Hashable {}
 extension DynamicSwiftSDK.EthereumTransactionReceiptStatus : Swift.RawRepresentable {}
+extension DynamicSwiftSDK.WalletError : Swift.Equatable {}
+extension DynamicSwiftSDK.WalletError : Swift.Hashable {}
 extension DynamicSwiftSDK.SupportedEthereumNetwork : Swift.Hashable {}
 extension DynamicSwiftSDK.EthereumWallet : DynamicSwiftSDK.MPCWallet {}
 extension DynamicSwiftSDK.ChainName : Swift.RawRepresentable {}
