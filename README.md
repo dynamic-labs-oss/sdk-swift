@@ -15,4 +15,4 @@ The Dynamic Swift SDK provides a comprehensive solution for wallet interactions,
 
 ## Support
 
-For questions and support, please visit [Dynamic's documentation](https://docs.dynamic.xyz) or contact hello@dynamic.xyz.
+For questions and support, please visit [Dynamic's documentation](https://docs.dynamic.xyz) or contact dynamic@fireblocks.com.

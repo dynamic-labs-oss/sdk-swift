@@ -60,4 +60,4 @@ let newClient = createDynamicClient(config: config)
 
 ### Support
 
-For additional help, visit [Dynamic's documentation](https://docs.dynamic.xyz) or contact hello@dynamic.xyz.
+For additional help, visit [Dynamic's documentation](https://docs.dynamic.xyz) or contact dynamic@fireblocks.com.
